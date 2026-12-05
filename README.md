@@ -308,10 +308,11 @@ unit test keeps the copies below in sync with it:
   automatically.
 - **Vercel:** `vercel.json` sets the same headers. Use build command `npm run build` and output
   directory `dist`.
-- **GitHub Pages and other hosts without custom headers:** the app works, but the CSP and other
-  headers are not applied. Put a CDN or reverse proxy in front that adds the headers from
-  `security-headers.json`. If the site is served from a sub-path, set Vite `base` (for example
-  `vite build --base=/repo/`). OCR asset URLs follow `BASE_URL`.
+- **GitHub Pages:** see [Publishing on GitHub Pages](#publishing-on-github-pages) below.
+- **Other hosts without custom headers:** every production build also carries the CSP as a
+  `<meta>` tag (without `frame-ancestors`, which browsers only accept as a header), so scripts,
+  workers and network access stay locked to the site. To serve from a sub-path, set `BASE_PATH`
+  when building (for example `BASE_PATH=/repo/`). OCR assets and demo videos follow it.
 - **Nginx / Apache:** add each header from `security-headers.json` with `add_header` or
   `Header set`, and serve `.wasm.js` as `text/javascript` and `.gz` as `application/gzip`
   **without** `Content-Encoding`.
@@ -328,8 +329,26 @@ The header set is:
 The dev server applies every header except the CSP, because Vite's hot reloading needs inline
 scripts.
 
-Nothing has been deployed as part of this project. Choosing a host and publishing `dist/` is left
-to you.
+### Publishing on GitHub Pages
+
+The repository includes `.github/workflows/deploy-pages.yml`. On every push to `main` it installs
+the dependencies, runs the type check and unit tests, builds with `BASE_PATH=/Before_you_share/`,
+and publishes `dist/` to GitHub Pages. If the type check or a test fails, nothing is published.
+
+One-time setup: on GitHub open the repository's **Settings → Pages**, and under **Build and
+deployment** set **Source** to **GitHub Actions**. After that, every push updates the site at
+https://sandipkrray1.github.io/Before_you_share/ within a few minutes. Progress is shown on the
+repository's **Actions** tab, where **Run workflow** also starts a deployment by hand.
+
+GitHub Pages cannot send custom HTTP headers, so on Pages:
+
+- the CSP comes from the `<meta>` tag, and `Referrer-Policy` from `<meta name="referrer">`;
+- `frame-ancestors`, `X-Frame-Options`, COOP, CORP, `Permissions-Policy` and `nosniff` are not
+  applied. Another site could show the app inside a frame. Images still never leave the visitor's
+  browser.
+
+For the full header set, use a host that supports headers (Netlify, Cloudflare Pages, Vercel) or a
+proxy in front of Pages.
 
 ## Privacy behaviour
 
