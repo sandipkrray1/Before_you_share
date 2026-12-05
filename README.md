@@ -350,6 +350,38 @@ GitHub Pages cannot send custom HTTP headers, so on Pages:
 For the full header set, use a host that supports headers (Netlify, Cloudflare Pages, Vercel) or a
 proxy in front of Pages.
 
+## Search engines and link previews
+
+The page is set up so Google can understand it and shared links look good:
+
+- `index.html` has a descriptive `<title>` and description, Open Graph and Twitter/X tags for link
+  previews, and a short plain-text description inside `#root`, which crawlers can read without
+  running JavaScript. The app replaces it as soon as it starts.
+- At build time, `build/seo.ts` (through a Vite plugin) adds the canonical address, the preview
+  image (`public/social-preview.png`, 1200×630), WebApplication structured data (JSON-LD),
+  `sitemap.xml` and `robots.txt`. These need the public address in `SITE_URL`; the GitHub Pages
+  workflow sets it automatically.
+- To change the preview image, edit and run `node scripts/make-social-preview.mjs`. The same image
+  can be uploaded as the repository's social preview under GitHub **Settings → General → Social
+  preview**.
+
+**Getting into Google search.** A new site is not listed until Google discovers it, which can take
+days or weeks. To speed it up:
+
+1. Open [Google Search Console](https://search.google.com/search-console), add a **URL prefix**
+   property for `https://sandipkrray1.github.io/Before_you_share/`, and choose the **HTML tag**
+   verification method.
+2. Copy only the token from the tag, the part inside `content="…"`.
+3. On GitHub open **Settings → Secrets and variables → Actions → Variables**, and add a repository
+   variable named `GOOGLE_SITE_VERIFICATION` with that token.
+4. Re-run the deployment (**Actions → Deploy to GitHub Pages → Run workflow**), then click
+   **Verify** in Search Console.
+5. In Search Console, submit `sitemap.xml` under **Sitemaps**, and use **URL Inspection → Request
+   indexing** for the home page.
+
+You can check whether Google has indexed the site by searching for
+`site:sandipkrray1.github.io/Before_you_share`.
+
 ## Privacy behaviour
 
 - Images are decoded into an in-memory `ImageBitmap`. They are never uploaded and never written to

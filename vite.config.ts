@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import { robotsTxt, sitemapXml, siteUrlTags, verificationTags } from './build/seo';
 
 // Security headers are defined once in security-headers.json and mirrored in
 // public/_headers (Netlify / Cloudflare Pages) and vercel.json. A unit test
@@ -50,10 +51,39 @@ function cspMetaTag(): Plugin {
   };
 }
 
+/**
+ * Search-engine tags, sitemap.xml and robots.txt. Needs SITE_URL (the public
+ * address, set by the GitHub Pages workflow); without it only the static tags
+ * in index.html are used. GOOGLE_SITE_VERIFICATION adds the Search Console tag.
+ */
+function seo(): Plugin {
+  const siteUrl = process.env.SITE_URL?.trim();
+  const google = process.env.GOOGLE_SITE_VERIFICATION;
+  return {
+    name: 'seo',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler: () =>
+        [...(siteUrl ? siteUrlTags(siteUrl) : []), ...verificationTags(google)].map((t) => ({
+          tag: t.tag,
+          attrs: t.attrs,
+          children: t.children,
+          injectTo: 'head' as const,
+        })),
+    },
+    generateBundle() {
+      if (!siteUrl) return;
+      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemapXml(siteUrl, new Date()) });
+      this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robotsTxt(siteUrl) });
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => ({
   // Served from a sub-path on GitHub Pages (e.g. /Before_you_share/); "/" elsewhere.
   base: process.env.BASE_PATH || '/',
-  plugins: [react(), cspMetaTag()],
+  plugins: [react(), cspMetaTag(), seo()],
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
   },

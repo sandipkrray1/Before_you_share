@@ -4,12 +4,52 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="no-referrer" />
-    <meta name="description" content="Hide private details before sharing screenshots." />
+    <title>Before You Share – Hide private details in screenshots</title>
+    <meta
+      name="description"
+      content="Free tool to hide email addresses, phone numbers and account numbers in screenshots before sharing. Works in your browser — your image is never uploaded."
+    />
+    <meta name="application-name" content="Before You Share" />
+    <meta name="theme-color" content="#1f3a5f" />
+    <meta name="robots" content="index, follow" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Before You Share</title>
+
+    <!-- Link previews (WhatsApp, LinkedIn, Slack, X…). Address-dependent tags are added at build time. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Before You Share" />
+    <meta property="og:title" content="Before You Share – Hide private details in screenshots" />
+    <meta
+      property="og:description"
+      content="Free tool to hide email addresses, phone numbers and account numbers in screenshots before sharing. Works in your browser — your image is never uploaded."
+    />
+    <meta property="og:locale" content="en" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Before You Share – Hide private details in screenshots" />
+    <meta
+      name="twitter:description"
+      content="Free tool to hide email addresses, phone numbers and account numbers in screenshots before sharing. Works in your browser — your image is never uploaded."
+    />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Readable without JavaScript (search engines, link previews). The app replaces it when it starts. -->
+      <main class="seo-fallback">
+        <h1>Before You Share</h1>
+        <p>Hide private details before sharing screenshots.</p>
+        <p>
+          A free, private tool for covering email addresses, phone numbers, account numbers and anything else in a
+          screenshot before you send or post it. Text recognition, covering and export all run in your browser — your
+          image is never uploaded.
+        </p>
+        <ul>
+          <li>Automatic suggestions for email addresses, phone numbers and labelled account numbers</li>
+          <li>Draw your own covers over names, addresses, faces or anything else</li>
+          <li>Preview, then download a new PNG with the covered pixels replaced</li>
+          <li>Works with PNG and JPG screenshots, on desktop and mobile — no sign-up</li>
+        </ul>
+        <noscript><p><strong>Before You Share needs JavaScript to run.</strong> Please enable it and reload the page.</p></noscript>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

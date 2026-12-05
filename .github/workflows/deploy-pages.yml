@@ -42,11 +42,17 @@ jobs:
         uses: actions/configure-pages@v6
 
       # BASE_PATH makes every asset URL start with /<repository-name>/.
+      # SITE_URL adds the canonical address, link-preview image, structured
+      # data and sitemap.xml. GOOGLE_SITE_VERIFICATION is optional: set it as a
+      # repository variable (Settings → Secrets and variables → Actions →
+      # Variables) to the token from Google Search Console's "HTML tag" method.
       # The build also copies the self-hosted OCR files into dist/ocr.
       - name: Build
         run: npm run build
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+          SITE_URL: ${{ steps.pages.outputs.base_url }}/
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
 
       - uses: actions/upload-pages-artifact@v5
         with:
