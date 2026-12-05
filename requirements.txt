@@ -1,0 +1,43 @@
+# Before You Share - required libraries
+#
+# NOTE: This is a JavaScript (Node.js) project, not a Python project.
+# Do NOT run "pip install -r requirements.txt".
+# The installable source of truth is package.json (+ package-lock.json).
+# This file lists the same pinned versions for reference.
+#
+# Install everything with:
+#   npm install
+#   npx playwright install chromium      (only needed for browser tests)
+
+# ---------------------------------------------------------------
+# System prerequisites
+# ---------------------------------------------------------------
+node>=20.19.0            # tested with Node.js 24.22.1 (22.12+ also supported)
+npm>=10                  # tested with npm 11.19.1
+
+# ---------------------------------------------------------------
+# Runtime dependencies (shipped to the browser)
+# ---------------------------------------------------------------
+react==19.3.1                    # UI library
+react-dom==19.3.1                # React DOM renderer
+tesseract.js==7.0.0              # in-browser OCR (Web Worker)
+tesseract.js-core==7.0.0         # OCR WebAssembly engine (installed automatically by tesseract.js)
+@tesseract.js-data/eng==1.0.0    # English OCR language data (4.0.0_best_int)
+
+# ---------------------------------------------------------------
+# Development / build dependencies
+# ---------------------------------------------------------------
+vite==8.4.1                      # dev server and production build
+@vitejs/plugin-react==6.3.1      # React support for Vite
+typescript==6.0.3                # type checking (tsc -b)
+@types/react==19.3.3             # React type definitions
+@types/react-dom==19.3.0         # React DOM type definitions
+@types/node==24.19.4             # Node type definitions (config, scripts, tests)
+
+# ---------------------------------------------------------------
+# Testing dependencies
+# ---------------------------------------------------------------
+vitest==5.1.2                    # unit tests
+jsdom==31.0.1                    # DOM environment for unit tests
+@playwright/test==1.65.2         # browser (end-to-end) tests
+# + Playwright Chromium browser:  npx playwright install chromium

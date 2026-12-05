@@ -1,0 +1,6 @@
+# Store text files with LF line endings; never touch binary assets.
+* text=auto eol=lf
+*.webm binary
+*.png binary
+*.gz binary
+*.wasm binary

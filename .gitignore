@@ -1,0 +1,8 @@
+node_modules
+dist
+dist-e2e
+public/ocr
+test-results
+playwright-report
+*.tsbuildinfo
+.env.local
