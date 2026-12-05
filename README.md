@@ -70,10 +70,15 @@ Each command should print a version number, such as `v24.22.1` and `11.19.1`. If
 ### Step 2: Open the project folder
 
 ```powershell
-cd "$HOME\Downloads\Before_You_Share"
+cd C:\dev-projects\Before_You_Share
 ```
 
-The project folder is `Before_You_Share`. If you moved it somewhere else, use that path instead.
+If you keep the project somewhere else, use that path instead. To get a fresh copy from GitHub
+(needs [Git](https://git-scm.com)), clone it and then open the new folder:
+
+```powershell
+git clone https://github.com/sandipkrray1/Before_you_share.git C:\dev-projects\Before_You_Share
+```
 
 ### Step 3: Install the dependencies
 
